@@ -1,0 +1,3 @@
+[submodule "src/content/coursework/syde572/assignment5/simple_rl"]
+	path = src/content/coursework/syde572/assignment5/simple_rl
+	url = git@github.com:billylin609/simple_rl.git
