@@ -228,6 +228,99 @@ iterations to converge.
 
 ## Part II
 
+a).
+
+I don't think we can apply the value iteration algorithm. The challenge with
+OpenAI Gym is that there is a possibly infinite number of configurations. Using
+the value iteration algorithm, we are not able to compute every state in every
+iteration, since this is a continuous state space problem.
+
+On the other hand, Q-learning is model-free. It does not need
+$P(s' \mid s,a)$ and does not iterate through all the future states. It only updates
+the states it actually visits, using sampled transitions $(s, a, r, s')$:
+
+$$
+Q(s,a) \leftarrow Q(s,a) + \alpha\big(r + \gamma \max_{a'} Q(s',a') - Q(s,a)\big)
+$$
+
+So Q-learning can solve the problem presented in OpenAI Gym.
+
+b).
+
+![Epsilon = 0.99](figs/epsilon_0_99.png)
+![Epsilon = 0.5](figs/epsilon_0_5.png)
+![Epsilon = 0.01](figs/epsilon_0_01.png)
+
+When epsilon is 0.99, the Q-learning agent behaves the same as the random
+agent. Both end at around $-590$.
+
+When epsilon is 0.5, the Q-learning agent performs the best. Its cumulative
+reward curve becomes flatter after the first few episodes and ends at around
+$-365$, compared to around $-570$ for the random agent.
+
+When epsilon is 0.01, the Q-learning agent is only slightly better than the
+random agent (around $-490$). It is similar to the random agent for the first
+30 episodes and only starts to pull ahead after that.
+
+i).
+
+When epsilon is 1, the agent always picks a random action, so it behaves
+exactly like the random agent with some variance in the output. The Q-values are still
+updated, but the agent never uses them to choose actions, so its performance
+never improves.
+
+ii).
+
+When epsilon is 0, the agent always picks the action with the highest
+Q-value and never explores new action. All Q-values start at 0 and every step
+gives $-0.1$. This still pushes it to explore a little, but slowly, so it takes a long
+time to find the goal.
+
+c).
+
+![alpha = 0.99](figs/alpha_0_99.png)
+![alpha = 0.5](figs/alpha_0_5.png)
+![alpha = 0.01](figs/alpha_0_01.png)
+
+When the learning rate is very small ($\alpha = 0.01$), the agent barely learns.
+Its cumulative reward keeps decreasing linearly and ends even worse than the
+random agent (around $-725$ vs $-590$), because each update only moves the
+Q-value 1% toward the new estimate.
+
+The bigger the learning rate, the faster the agent learns. With
+$\alpha = 0.5$ and $\alpha = 0.99$ the curve flattens out, and $\alpha = 0.99$
+learns the fastest (around $-280$ after 60 episodes).
+
+A large learning rate can make the updates unstable, since each new sample
+almost replaces the old Q-value instead of averaging with it.
+
+d).
+
+![exploration uniform](figs/uniform.png)
+![exploration softmax](figs/softmax.png)
+
+When the exploration method is set to uniform, the model either exploits (picks
+the action with the highest Q-value) or explores (picks a random action) based on
+the epsilon setting. Softmax converts the Q-values into probabilities, and since
+in our example the Q-values are very close to each other, the agent behaves like
+the random agent picking the next move.
+
+e).
+
+Annealing is an option to dynamically update the alpha and the epsilon after
+every step and episode, so over time it lowers the alpha and epsilon. At the
+start, the agent explores a lot and has a high learning rate. Towards the end,
+both are lower, so the agent mostly follows what it has learned and noisy
+samples do not change the Q-values much. What I observe at the end is in the visualizer,
+it picks the best route with less variance.
+
+f).
+
+![no route grid map](figs/vis_no_route.png)
+![no route score](figs/agent_no_route.png)
+
+Since the agent is blocked, there is nowhere the agent can go. All the other
+cells stay at a value of 0, and the score keeps decreasing at the start position.
 
 ## References
 
