@@ -1,185 +1,201 @@
-# Greetings
+# billylin609.github.io
 
-Hi. My name is Yuchen Lin. This is the construction area for my personal
-website. It started with an assignment that required me to publish some work on
-a webpage - I had always wanted to host a personal site, so I took the
-opportunity and built mine from it. The project was initially created using
-Jekyll, and has since been migrated to Astro with the 'Runlog Lite' theme.
+The source of my personal website, <https://billylin609.github.io>: my resume
+and portfolio, development case studies, travel photos, and worked solutions.
 
-## Stack
+This README is the **user guide**: how to run the site, add pages and write
+them. **Why** the site is built the way it is, and **what is still to come**,
+are in the project design documents.
 
-[Astro 7](https://astro.build) (static output) with the
-[Runlog Lite](https://github.com/pasha2do-cyber/runlog-astro-lite) theme
-(MIT, see `THEME-LICENSE.md`), Tailwind CSS 4, and MathJax 4 for the math.
-Pages are plain markdown in a content collection.
+## Project design documents
+
+The site is being redesigned. Everything is specified in [`docs/`](docs/README.md):
+
+| Document | Read it for |
+| :--- | :--- |
+| [Architecture overview](docs/architecture/README.md) | The stack, the site map, the rules every part follows, and every high-level decision with its reason |
+| Architecture by section | [Resume & Portfolio](docs/architecture/resume-portfolio/README.md) · [Development](docs/architecture/development/README.md) · [Travel + Gallery](docs/architecture/travel-gallery/README.md) · [Solutions](docs/architecture/solutions/README.md) |
+| [Detailed design](docs/detailed-design/README.md) | Files, schemas, scripts and tests for each part, and the **build order** the redesign follows |
+
+**Redesign progress** (steps from the [build order](docs/detailed-design/README.md#build-order)):
+
+| Step | | State |
+| :--- | :--- | :--- |
+| 1 | Print stylesheet, test setup | Done. The `private/` submodule waits for the private data repo. |
+| 2 | Coursework moved into Solutions, old URLs redirected | Done |
+| 3–6 | Resume entries, resume pages, PDF export and page-fit check, portfolio | Not started |
+| 7–9 | Application tracker and resume builder | Not started |
+| 10 | `npm run new:post` | Not started |
+
+Until step 3 lands, the resume still comes from the Google Doc (see
+[The resume today](#the-resume-today)).
+
+## Quick start
+
+Needs **Node 22.12 or newer** (Astro 7 refuses to run on older versions).
 
 ```bash
-npm install      # once, to pull the dependencies
-npm run dev      # live-reloading dev server on http://localhost:4321
-npm run build    # static build into dist/
-npm run preview  # serve what was just built
-npm run check    # type-check the .astro files
-
-npm run sync:resume   # re-read the resume from the Google Doc
+npm install          # once, to pull the dependencies
+npm run dev          # live-reloading dev server on http://localhost:4321
+npm run build        # static build into dist/
+npm run preview      # serve what was just built
+npm run check        # type-check the .astro files
+npm test             # unit tests
+npm run test:dist    # checks on the built site (after npm run build)
+npm run sync:resume  # re-read the resume from the Google Doc (until step 3)
 ```
 
-Pushing to `main` runs `.github/workflows/publish.yml`, which builds the site
-and deploys it to GitHub Pages. The workflow can also be triggered by hand from
-the Actions tab. The live site is <https://billylin609.github.io>.
+## Publishing
 
-## Layout
+Push to `main`. `.github/workflows/publish.yml` then runs the unit tests,
+builds the site, checks the build, and deploys it to GitHub Pages. If any step
+fails, nothing is deployed and the live site keeps the last good version. The
+workflow can also be started by hand from the Actions tab.
 
-```
-src/
-  content/<section>/<path>/index.md    pages, with figures alongside
-  content.config.ts                    front-matter schema
-  data/sections.ts                     the five sections and the top bar
-  pages/[...id].astro                  every page, served at its directory path
-  pages/<section>/index.astro          the five section landing pages
-  components/ layouts/ styles/ data/   the theme
-  plugins/                             math and figure handling for markdown
-```
+## The sections
 
-Two markdown plugins do the custom work, both wired up in `astro.config.mjs`:
-`rehype-mathjax-delimiters.mjs` hands the math to MathJax, and
-`rehype-figures.mjs` turns images into captioned `<figure>` elements.
-
-`pyproject.toml` pins the Python side (numpy, matplotlib) for `uv`.
-
-## Local setup
-
-The site is an [Astro](https://astro.build) project using the
-[Runlog Lite](https://github.com/pasha2do-cyber/runlog-astro-lite) theme. It
-needs **Node 22.12 or newer** - Astro 7 refuses to run on older versions.
-
-## Sections
-
-The site is split five ways. `src/data/sections.ts` is the single source of
+The site has four sections. `src/data/sections.ts` is the single source of
 truth: it drives the top bar, the mobile menu, the footer, the homepage cards
-and `llms.txt`, so adding or renaming a section is a one-line edit there.
+and `llms.txt`.
 
 | Top bar | URL | Content folder | `category` |
 | :--- | :--- | :--- | :--- |
 | Resume & Portfolio | `/resume` | `src/content/resume/` | `Resume` |
-| Development Blog | `/blog` | `src/content/blog/` | `Develop` |
+| Development | `/blog` | `src/content/blog/` | `Develop` |
 | Travel + Gallery | `/travel` | `src/content/travel/` | `Travel` |
-| Coursework | `/coursework` | `src/content/coursework/` | `Course` |
-| Problem Solutions | `/solutions` | `src/content/solutions/` | `Solutions` |
+| Solutions | `/solutions` | `src/content/solutions/` | `Solutions` |
 
-Blog, Coursework and Solutions are text listings and share one component,
-`SectionIndex.astro`, so they stay identical as the theme changes. Each groups
-its entries by the `group` front-matter field, falling back to the folder name.
+- **Development** and **Solutions** are plain listings, newest first, grouped
+  by the `group` field (falling back to the folder name). They share
+  `SectionIndex.astro`.
+- **Solutions** keeps course work apart from other problems:
+  `src/content/solutions/courses/<course>/<assignment>/` for course work
+  (e.g. `courses/syde572/assignment1/`), and
+  `src/content/solutions/<topic>/<problem>/` for everything else. Old
+  `/coursework/...` links redirect to `/solutions/courses/...` automatically.
+- **Resume & Portfolio** is a single page: the resume, then a grid of the
+  project pages in `src/content/resume/`.
+- **Travel + Gallery** opens with a *places been to* strip (newest first), then
+  a photo grid. Each trip needs a `cover` image; `[expand]` opens a lightbox
+  (arrow keys, Escape). Trips without a `cover` are still listed as text.
 
-The other two are built differently, because a list of links is the wrong shape
-for them:
+A section with nothing in it shows which folder to create, rather than a blank
+page.
 
-- **`/resume`** is a single page that reads top to bottom - intro, work
-  experience, personal projects, education, skills - followed by a portfolio
-  grid of whatever is in `src/content/resume/`. The resume content itself is
-  **not** markdown; it lives in `src/data/resume.json`. See
-  [Syncing the resume](#syncing-the-resume) below.
-- **`/travel`** opens with a *places been to* strip - every trip on one line,
-  newest first - and then a photo grid. Each entry needs a `cover` image in its own
-  folder; the grid shows it, and the `[expand]` button opens it full size in a
-  lightbox with arrow-key and Escape support. Entries without a `cover` are
-  still listed as text underneath, so nothing is hidden.
+## Adding a page
 
-  The site carries a handful of preview shots; the full albums stay on Google
-  Drive, linked per trip through the `album` field. Photographs go in the
-  entry's own `figs/` folder - convert HEIC to JPEG first, since the build
-  pipeline does not read HEIC, and downscale before committing so the repo does
-  not fill up with 4000px originals.
+One folder per piece of work, with its figures inside it. The first folder
+under `src/content/` is the section it belongs to, and **the folder path is
+the URL** - keep names lowercase.
 
-A section with nothing in it renders an empty state telling you which folder to
-create, rather than a blank page.
+```
+src/content/blog/new-post/
+  index.md        <- the page
+  figs/*.png      <- its figures
+  script.py       <- the script that produced them, if any
+```
 
-### Syncing the resume
+1. Create the folder and an `index.md` starting with this front matter:
 
-`src/data/resume.json` is generated from a Google Doc, which the page also
-links to directly - `doc.view` opens it, and `doc.pdf` hits Google's export
-endpoint so the download is always the current version rather than a stale copy
-committed to the repo. Both sit at the top of `resume.json`.
+   ```yaml
+   ---
+   title: "<Title>"
+   category: "Develop"        # Resume, Develop, Travel or Solutions - match the folder
+   author: "Yuchen Lin"
+   date: 2027-01-01
+   summary: "<One or two sentences>"
+   ---
+   ```
 
-To regenerate the text:
+   All five fields are required, and `category` must match the section's
+   value from the table above; the build fails otherwise, so a typo is an error
+   rather than a page that silently goes missing.
+
+2. Start the body at `##`. The title, date, author and summary are already
+   rendered as the page header.
+
+3. Run `npm run dev` and open the folder's path, e.g.
+   `http://localhost:4321/blog/new-post/`. The page is also listed on its
+   section and the homepage. Nothing to register by hand.
+
+Optional fields:
+
+| Field | Does |
+| :--- | :--- |
+| `group` | Sub-heading the page is listed under, e.g. `"SYDE 572"`. Defaults to the folder it sits in. |
+| `cover` | Image in the same folder. Travel needs one; other sections ignore it. |
+| `location` | Shown under the title. Meant for travel. |
+| `album` | Link to the full photo album (a shared Google Drive folder). |
+| `draft` | `true` keeps the page out of every listing and the build. |
+| `math` | Forces MathJax on or off. Left unset, the page is checked for TeX, so you rarely need it. |
+
+### Travel photos
+
+The site carries a few preview shots per trip; the full album stays on Google
+Drive, linked with `album`. Put photos in the trip's `figs/` folder, and before
+committing:
+
+- convert HEIC to JPEG (the build cannot read HEIC), and
+- downscale them, so the repo does not fill up with 4000 px originals.
+
+## The resume today
+
+*Changes in step 3: the resume moves into the repo as markdown entries, and
+the Google Doc is retired. See
+[Resume & Portfolio design](docs/architecture/resume-portfolio/README.md).*
+
+`src/data/resume.json` is generated from a Google Doc. To refresh it:
 
 ```bash
 npm run sync:resume
 ```
 
-The script reads the doc through Google's plain-text export endpoint, so the doc
-has to stay shared as **anyone with the link can view**. It needs no
-credentials and no API key. The doc ID is at the top of
-`scripts/sync-resume.mjs`; change it there if the document moves.
+The doc must stay shared as **anyone with the link can view**; no credentials
+are needed. The doc ID is at the top of `scripts/sync-resume.mjs`. The script
+overwrites every heading, date and bullet, and keeps `intro`, the `doc` links,
+the `contact` block and each `orgHref`. If a whole section comes back empty,
+it refuses to write.
 
-What it overwrites and what it keeps:
+The project pages under `src/content/resume/` are ordinary markdown pages and
+are not synced.
 
-| Overwritten from the doc | Kept from the existing file |
-| :--- | :--- |
-| Work experience, personal projects, education, skills - every heading, date and bullet | `intro`, the `doc` links, the `contact` block, and each `orgHref` link |
+## Printing
 
-Links are matched back on by organisation name, so renaming an employer in the
-doc drops its link and the script says so on the way out. If a heading is
-renamed and a whole section comes back empty, the script refuses to write and
-leaves `resume.json` untouched rather than silently emptying the page.
+Every page prints cleanly from the browser on US Letter: navigation is hidden,
+the page is always light even in dark mode, figures and equations are never
+split across pages, long code lines wrap, and external links print their
+address. The rules live in `src/styles/print.css`. Downloadable PDFs come in
+step 5.
 
-The portfolio entries under `src/content/resume/` are **not** synced - they are
-ordinary markdown pages with their own figures, written once and edited in
-place.
+## Python environment
 
-## Adding a new page
+Python is the main environment in this repository - it is what produces the
+figures. [uv](https://docs.astral.sh/uv/) manages it, and `pyproject.toml` and
+`uv.lock` pin the versions, so everyone gets the same ones.
 
-One directory per piece of work, with its figures inside it. The first folder
-under `src/content/` is the section it belongs to:
+Install uv once, if it is not already there:
 
-```
-src/content/blog/new_folder/
-  index.md        <- the page
-  figs/*.png      <- its figures
-  script.py       <- the script that produced them
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-1. Create the directory and an `index.md` with this front matter:
+Then, from the repository root:
 
-   ```yaml
-   ---
-   title: "<Insert Title>"
-   category: "Course/Resume/Develop/Travel/Solutions"
-   author: "Yuchen Lin"
-   date: 2026-10-13
-   summary: "<Insert Summary>"
-   ---
-   ```
+```bash
+uv sync             # create .venv and install the pinned dependencies
+uv run <script>     # run a script inside that environment
+```
 
-   All five fields are required - the schema in `src/content.config.ts` rejects
-   the build otherwise, which is the point: a typo in a field name is an error
-   rather than a silently missing byline.
+`uv sync` reads `pyproject.toml`, which needs **Python 3.12 or newer** and
+pins numpy and matplotlib. `uv run part1.py` runs a figure script without
+activating anything by hand. The `dev` dependency group adds `ipykernel`, for
+running the scripts as notebook cells in the editor:
 
-   Pick the `category` that matches the folder the page sits in - the five
-   pairs are listed under [Sections](#sections) above. The schema is an enum, so
-   a value outside the list fails the build rather than quietly dropping the
-   page out of its listing.
+```bash
+uv sync --group dev
+```
 
-   Four optional fields are worth knowing about:
-
-   | Field | Does what |
-   | :--- | :--- |
-   | `group` | Sub-heading the page is filed under, e.g. `"SYDE 572"`. Pages with no `group` fall back to the folder they sit in. |
-   | `cover` | Path to an image in the same folder. The travel gallery needs one; other sections ignore it. |
-   | `location` | Shown under the title, next to the date. Meant for travel. |
-| `album` | Link to the full photo album - the shared Google Drive folder for that place. Shown on the card and on the page. |
-   | `draft` | `true` keeps the page out of every listing and out of the build. |
-| `math` | Forces MathJax on or off. Left unset, the page is sniffed for TeX, so you rarely need it. |
-
-   The title, category, author, date and summary are rendered as the page
-   header, so don't repeat them as an `#` heading in the body. Start the body
-   at `##`.
-
-2. That's it. A folder at `src/content/coursework/syde572/assignment2/` appears
-   at `/coursework/syde572/assignment2/`, and in the listings on the homepage
-   and `/coursework`, sorted newest first. Nothing to register by hand.
-
-The URL comes from the directory path, so the directory names are the URL. Keep
-them lowercase.
+Rerun `uv sync` after pulling, in case the lockfile changed.
 
 ## Math syntax
 
@@ -281,36 +297,6 @@ never built, so dead figures cost nothing but repo size.
 Figures are not numbered automatically and there is no cross-reference syntax
 for them. If a figure needs a number, put it in the caption text.
 
-## Python environment
-
-Python is the main environment in this repository - it is what produces the
-figures. [uv](https://docs.astral.sh/uv/) manages it, and `pyproject.toml` and
-`uv.lock` pin the versions, so everyone gets the same ones.
-
-Install uv once, if it is not already there:
-
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-Then, from the repository root:
-
-```bash
-uv sync             # create .venv and install the pinned dependencies
-uv run <script>     # run a script inside that environment
-```
-
-`uv sync` reads `pyproject.toml`, which needs **Python 3.12 or newer** and
-pins numpy and matplotlib. `uv run part1.py` runs a figure script without
-activating anything by hand. The `dev` dependency group adds `ipykernel`, for
-running the scripts as notebook cells in the editor:
-
-```bash
-uv sync --group dev
-```
-
-Rerun `uv sync` after pulling, in case the lockfile changed.
-
 ## Tables
 
 GitHub-flavoured pipe tables:
@@ -351,6 +337,7 @@ and is run by hand with `uv run`.
 | Reference it | `$\eqref{eq:name}$` → (1) |
 | Figure with caption | `![caption](method1/fig.png)` |
 | New page | `src/content/<section>/<name>/index.md` |
+| Run the tests | `npm test`, then `npm run build && npm run test:dist` |
 | Run a figure script | `uv run part1.py` |
 | Dev server | `npm run dev` |
 | Never | `$$x$$` inside a line of text, or TeX outside `$…$` |

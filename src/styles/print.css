@@ -1,0 +1,127 @@
+/* ---------------------------------------------------------------------------
+   Print stylesheet, shared by every page that prints or becomes a PDF.
+   See docs/detailed-design/site-wide/README.md §4.
+
+   Two kinds of printed page:
+   - Flowing articles (solutions, any page printed by hand): US Letter with
+     0.75in margins, navigation hidden, figures and code kept whole.
+   - Sheet documents (resume, portfolio): content already laid out on
+     Letter-sized .sheet boxes that carry their own margins, so the page itself
+     has none. They use the named page "sheet".
+   --------------------------------------------------------------------------- */
+
+@page {
+  size: letter;
+  margin: 0.75in;
+}
+
+@page sheet {
+  size: letter;
+  margin: 0;
+}
+
+/* Elements that exist only on paper, or only on screen. */
+.print-only { display: none; }
+
+/* ---- Sheets: the same box on screen and on paper -------------------------- */
+
+.sheet {
+  box-sizing: border-box;
+  width: 8.5in;
+  height: 11in;
+  padding: var(--sheet-margin-top, 0.5in) var(--sheet-margin-right, 0.5in)
+    var(--sheet-margin-bottom, 0.5in) var(--sheet-margin-left, 0.5in);
+  background: #fff;
+  color: #000;
+  overflow: hidden;
+}
+
+.sheet-body {
+  height: 100%;
+  overflow: visible;
+}
+
+@media screen {
+  .sheet {
+    overflow: visible;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.18);
+  }
+  .sheet + .sheet { margin-top: 24px; }
+}
+
+@media print {
+  /* Paper is always light, whatever theme the reader had on screen. */
+  :root,
+  :root[data-theme="dark"] {
+    --canvas: #ffffff;
+    --ink: #000000;
+    --steel: #414141;
+    --smoke: #737373;
+    --stone: #c1c1c1;
+    --rule: #dcdcdc;
+    --tint: #f1f1f1;
+    --link: #0b6ec5;
+    color-scheme: light;
+  }
+
+  .print-only { display: revert; }
+  .screen-only { display: none !important; }
+
+  /* Navigation is not content. */
+  .site-header,
+  .mobile-menu,
+  footer,
+  .toc,
+  .grid-bg,
+  .sr-only {
+    display: none !important;
+  }
+
+  .frame {
+    max-width: 100% !important;
+    border-inline: 0 !important;
+    padding: 0 !important;
+  }
+  section > .frame { border-top: 0 !important; }
+  .grid { display: block !important; }
+
+  html, body {
+    font-size: 11pt;
+    background: #fff;
+    color: #000;
+  }
+  h1, h2, h3, h4 { color: #000; break-after: avoid; }
+
+  /* Never split a figure, table or equation across two pages. */
+  img, table, figure, mjx-container { break-inside: avoid; }
+  img { max-width: 100% !important; height: auto; }
+
+  /* Code stays readable on paper: wrap long lines rather than cutting them,
+     keep short blocks whole. Shiki's light colours are the inline default. */
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border: 1px solid #ddd;
+    break-inside: avoid;
+  }
+
+  a { color: #000; text-decoration: none; }
+  /* Print the destination of external links in articles. Sheets show their
+     links as underlined text instead. */
+  a[href^="http"]:not(.sheet-doc a)::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #555;
+  }
+
+  /* ---- Sheets on paper ---- */
+  .sheet-doc { display: block; }
+  .sheet {
+    page: sheet;
+    box-shadow: none;
+    margin: 0 !important;
+    break-after: page;
+  }
+  .sheet:last-child { break-after: auto; }
+  .sheet-doc a { color: inherit; text-decoration: underline; }
+}

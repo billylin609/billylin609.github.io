@@ -6,10 +6,13 @@ import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeMathjaxDelimiters from './src/plugins/rehype-mathjax-delimiters.mjs';
 import rehypeFigures from './src/plugins/rehype-figures.mjs';
+import { courseworkRedirects } from './src/plugins/coursework-redirects.mjs';
 
 export default defineConfig({
   site: 'https://billylin609.github.io',
   integrations: [sitemap()],
+  // Coursework moved under /solutions/courses/; every old URL keeps working.
+  redirects: courseworkRedirects(),
   vite: { plugins: [tailwindcss()] },
   markdown: {
     // The remark/rehype pipeline rather than Astro 7's native processor, because

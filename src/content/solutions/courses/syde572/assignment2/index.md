@@ -1,6 +1,6 @@
 ---
 title: "Assignment 2"
-category: "Course"
+category: "Solutions"
 group: "SYDE 572"
 author: "Yuchen Lin"
 date: 2026-10-19
@@ -427,9 +427,9 @@ on both plots marks that choice.
 ## Source Code
 
 The complete implementation is available on GitHub:
-[`main.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/coursework/syde572/assignment2/main.py) drives every part and produces the figures,
-[`dataLoader.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/coursework/syde572/assignment2/dataLoader.py) loads and splits the dataset, and the
+[`main.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/solutions/courses/syde572/assignment2/main.py) drives every part and produces the figures,
+[`dataLoader.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/solutions/courses/syde572/assignment2/dataLoader.py) loads and splits the dataset, and the
 models live in
-[`linear_regression.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/coursework/syde572/assignment2/models/linear_regression.py),
-[`polynomial_basis.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/coursework/syde572/assignment2/models/polynomial_basis.py) and
-[`gaussian_basis.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/coursework/syde572/assignment2/models/gaussian_basis.py).
+[`linear_regression.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/solutions/courses/syde572/assignment2/models/linear_regression.py),
+[`polynomial_basis.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/solutions/courses/syde572/assignment2/models/polynomial_basis.py) and
+[`gaussian_basis.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/solutions/courses/syde572/assignment2/models/gaussian_basis.py).

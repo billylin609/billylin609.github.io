@@ -1,6 +1,6 @@
 ---
 title: "Assignment 3"
-category: "Course"
+category: "Solutions"
 group: "SYDE 572"
 author: "Yuchen Lin"
 date: 2026-11-03
@@ -359,5 +359,5 @@ Both totals are $\frac{1}{2n}\sum_{i,j} d_{ij}^2$. PCA uses the straight-line di
 
 ## Source Code
 
-- [`main.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/coursework/syde572/assignment3/solns/main.py) runs Parts II to V.
-- [`dataLoader.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/coursework/syde572/assignment3/solns/dataLoader.py) loads the Iris dataset.
+- [`main.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/solutions/courses/syde572/assignment3/solns/main.py) runs Parts II to V.
+- [`dataLoader.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/solutions/courses/syde572/assignment3/solns/dataLoader.py) loads the Iris dataset.

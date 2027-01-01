@@ -190,8 +190,7 @@
 
 /* ---------------------------------------------------------------------------
    Project additions on top of the Runlog Lite theme: math, code highlighting
-   in dark mode, document figures and a print stylesheet for handing an
-   assignment in on paper.
+   in dark mode and document figures. Printing is in print.css.
    --------------------------------------------------------------------------- */
 
 @layer components {
@@ -223,54 +222,12 @@
 
   /* Shiki is configured with a light and a dark theme; swap the token colors
      on the dark theme but keep the theme's own canvas background. */
-  :root[data-theme='dark'] .astro-code span {
-    color: var(--shiki-dark) !important;
-    font-style: var(--shiki-dark-font-style) !important;
+  @media screen {
+    :root[data-theme='dark'] .astro-code span {
+      color: var(--shiki-dark) !important;
+      font-style: var(--shiki-dark-font-style) !important;
+    }
   }
 }
 
-@media print {
-  /* Navigation is not content. */
-  .site-header,
-  .mobile-menu,
-  footer,
-  .toc,
-  .grid-bg,
-  .sr-only {
-    display: none !important;
-  }
-
-  .frame {
-    max-width: 100% !important;
-    border-inline: 0 !important;
-    padding: 0 !important;
-  }
-  section > .frame { border-top: 0 !important; }
-  .grid { display: block !important; }
-
-  html, body {
-    font-size: 11pt;
-    background: #fff;
-    color: #000;
-  }
-  h1, h2, h3, h4 { color: #000; break-after: avoid; page-break-after: avoid; }
-
-  /* Never split a figure, table or equation across two pages. */
-  img, table, pre, figure, mjx-container {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-  img { max-width: 100% !important; height: auto; }
-  pre {
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    border: 1px solid #ddd;
-  }
-  a { color: #000; text-decoration: none; }
-  /* Print the destination of external links. */
-  a[href^="http"]::after {
-    content: " (" attr(href) ")";
-    font-size: 9pt;
-    color: #555;
-  }
-}
+/* The print stylesheet lives in print.css, imported after this file by Base.astro. */

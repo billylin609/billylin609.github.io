@@ -1,6 +1,6 @@
 ---
 title: "Assignment 4"
-category: "Course"
+category: "Solutions"
 group: "SYDE 572"
 author: "Yuchen Lin"
 date: 2026-11-17
@@ -86,7 +86,7 @@ def load_all_shuffle(self, test_size: float = 0.2, random_state: int | None = No
   return self.train, self.test
 ```
 
-Dataloader code is available here: [`dataloader.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/coursework/syde572/assignment4/src/dataloader.py)
+Dataloader code is available here: [`dataloader.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/solutions/courses/syde572/assignment4/src/dataloader.py)
 
 ## Model Parameter Estimation
 
@@ -180,7 +180,7 @@ for doc, label in zip(docs, labels):
 return freqs
 ```
 
-Counter implementation can be found here: [`counter.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/coursework/syde572/assignment4/src/counter.py)
+Counter implementation can be found here: [`counter.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/solutions/courses/syde572/assignment4/src/counter.py)
 
 There is a problem: a zero probability cannot be conditioned away. For example,
 if a word only exists in the positive class and not in the negative class, then
@@ -377,8 +377,8 @@ def accuracy(true_labels: Sequence[Hashable], guessed_labels: Sequence[Hashable]
 ```
 
 The code implementation for both the model parameter estimation and the
-classifier can be found here: [`naive_bayer.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/coursework/syde572/assignment4/src/naive_bayer.py),
-and the accuracy metric here: [`metric.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/coursework/syde572/assignment4/src/metric.py).
+classifier can be found here: [`naive_bayer.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/solutions/courses/syde572/assignment4/src/naive_bayer.py),
+and the accuracy metric here: [`metric.py`](https://github.com/billylin609/billylin609.github.io/blob/main/src/content/solutions/courses/syde572/assignment4/src/metric.py).
 
 ### Result
 

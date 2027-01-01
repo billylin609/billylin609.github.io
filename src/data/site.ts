@@ -9,7 +9,7 @@ export const site = {
   url: 'https://billylin609.github.io',
   repo: 'https://github.com/billylin609/billylin609.github.io',
   github: 'https://github.com/billylin609',
-  // The top bar. Five sections, in the order they are declared in sections.ts.
+  // The top bar. Four sections, in the order they are declared in sections.ts.
   nav: sectionLinks,
   menu: [{ label: 'Home', href: '/' }, ...sectionLinks],
   footer: [

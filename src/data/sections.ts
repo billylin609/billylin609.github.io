@@ -1,4 +1,4 @@
-// The five top-level sections of the site, in nav order.
+// The four top-level sections of the site, in nav order.
 //
 // `slug` is both the URL and the content directory: a page at
 // src/content/<slug>/<name>/index.md is served at /<slug>/<name>/ and listed
@@ -15,11 +15,11 @@ export const sections = [
   },
   {
     slug: 'blog',
-    label: 'Development Blog',
-    short: 'Blog',
+    label: 'Development',
+    short: 'Development',
     category: 'Develop',
     title: 'Development\nblog.',
-    lede: 'Notes on things I have built and the problems that came up while building them.',
+    lede: 'Case studies of things I have built and the problems that came up while building them.',
   },
   {
     slug: 'travel',
@@ -30,20 +30,12 @@ export const sections = [
     lede: 'Places I have been, and the photographs that came back with me.',
   },
   {
-    slug: 'coursework',
-    label: 'Coursework',
-    short: 'Coursework',
-    category: 'Course',
-    title: 'Work, written out\nin full.',
-    lede: 'Assignments kept as web pages rather than PDFs, so the equations stay selectable and the figures stay sharp.',
-  },
-  {
     slug: 'solutions',
-    label: 'Problem Solutions',
+    label: 'Solutions',
     short: 'Solutions',
     category: 'Solutions',
-    title: 'Problem\nsolutions.',
-    lede: 'Worked solutions, written out so the reasoning is visible rather than just the answer.',
+    title: 'Work, written out\nin full.',
+    lede: 'Course assignments and worked problems, written out so the reasoning is visible, with the equations selectable and each page downloadable as a PDF.',
   },
 ] as const;
 

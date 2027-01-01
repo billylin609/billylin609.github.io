@@ -21,4 +21,4 @@ dev = [
 ]
 
 [tool.uv.sources]
-simple-rl = { path = "src/content/coursework/syde572/assignment5/simple_rl", editable = true }
+simple-rl = { path = "src/content/solutions/courses/syde572/assignment5/simple_rl", editable = true }

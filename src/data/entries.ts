@@ -14,7 +14,7 @@ export const sectionEntries = async (slug: string) =>
   (await allEntries()).filter((e) => e.id.split('/')[0] === slug);
 
 /**
- * Split a section's entries into sub-groups - the course code for coursework,
+ * Split a section's entries into sub-groups - the course code for solutions,
  * the trip for travel - so a long list stays readable. The group name is the
  * `group` front-matter field, falling back to the directory it sits in. Pages
  * straight inside the section directory have no group.

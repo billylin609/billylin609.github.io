@@ -1,6 +1,6 @@
 ---
 title: "Assignment 1"
-category: "Course"
+category: "Solutions"
 group: "SYDE 572"
 author: "Yuchen Lin"
 date: 2026-09-29

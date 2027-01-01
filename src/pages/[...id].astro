@@ -35,7 +35,7 @@ const hasMath =
 const url = new URL(href(entry), Astro.site ?? site.url).href;
 const ld = {
   '@context': 'https://schema.org',
-  '@type': entry.data.category === 'Course' ? 'ScholarlyArticle' : 'Article',
+  '@type': entry.id.startsWith('solutions/courses/') ? 'ScholarlyArticle' : 'Article',
   headline: entry.data.title,
   description: entry.data.summary,
   datePublished: entry.data.date.toISOString(),
